@@ -2402,6 +2402,12 @@ body:not(.home-page) .site-header::before {
         --header-h: 66px;
     }
 
+     .site-header {
+        top: 0 !important;
+        margin-top: 0 !important;
+        padding-top: 0 !important;
+    }
+
     .header-phone {
         display: none;
     }
@@ -2717,4 +2723,17 @@ body:not(.home-page) .site-header::before {
     .grain {
         animation: none;
     }
+}
+
+/* Исправление для полей даты и времени на мобильных */
+.booking-form input[type="date"],
+.booking-form input[type="time"] {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding-left: 10px;
+    padding-right: 10px;
 }
