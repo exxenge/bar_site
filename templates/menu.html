@@ -1,0 +1,134 @@
+{% extends 'base.html' %}
+
+{% block title %}Меню — Пиворама{% endblock %}
+{% block body_class %}menu-body{% endblock %}
+
+{% block content %}
+
+{% set ns = namespace(total=0) %}
+{% for group_name, subgroups in menu.items() %}{% for sub_name, items in subgroups.items() %}{% set ns.total = ns.total + items|length %}{% endfor %}{% endfor %}
+
+<section class="page-hero">
+    <h1 class="page-title neon" data-parallax-title>Меню</h1>
+    <p class="page-subtitle" data-intro>Бар «Пиворама» <b>•</b> позиций в меню: {{ ns.total }}</p>
+</section>
+
+<div class="container menu-page">
+
+    <!-- ПАНЕЛЬ УПРАВЛЕНИЯ: ГРУППЫ + ПОИСК -->
+    <div class="menu-controls" id="menu-controls">
+        <div class="group-tabs-wrapper">
+            <button class="tabs-arrow tabs-arrow-left" type="button" aria-label="Влево">‹</button>
+            <div class="group-tabs-scroll" data-lenis-prevent>
+                <div class="group-tabs">
+                    {% for group_name in menu.keys() %}
+                    <button class="group-tab" type="button" data-target="group-{{ loop.index }}">{{ group_name }}</button>
+                    {% endfor %}
+                </div>
+            </div>
+            <button class="tabs-arrow tabs-arrow-right" type="button" aria-label="Вправо">›</button>
+        </div>
+        <div class="search-box">
+            <input type="text" id="search-input" placeholder="Поиск по меню..." autocomplete="off">
+            <span class="search-clear" id="search-clear"><i class="fa-solid fa-xmark"></i></span>
+        </div>
+    </div>
+
+    <!-- ОСНОВНОЙ БЛОК МЕНЮ С ОГЛАВЛЕНИЕМ -->
+    <div class="menu-layout">
+
+        <!-- ОГЛАВЛЕНИЕ (слева) -->
+        <aside class="menu-sidebar" data-lenis-prevent>
+            <ul class="toc">
+                {% for group_name, subgroups in menu.items() %}
+                {% set g_idx = loop.index %}
+                <li class="toc-group">
+                    <a href="#group-{{ g_idx }}" class="toc-group-link">{{ group_name }}</a>
+                    <ul class="toc-sub">
+                        {% for sub_name, items in subgroups.items() %}
+                        {% set s_idx = loop.index %}
+                        <li>
+                            <a href="#sub-{{ g_idx }}-{{ s_idx }}">{{ sub_name }}</a>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </li>
+                {% endfor %}
+            </ul>
+        </aside>
+
+        <!-- МЕНЮ (справа) -->
+        <div class="menu-main">
+
+            {% for group_name, subgroups in menu.items() %}
+            {% set g_idx = loop.index %}
+            <section class="menu-group" id="group-{{ g_idx }}">
+                <h2 class="group-title" data-reveal><span class="group-index">{{ '%02d' % g_idx }}</span>{{ group_name }}</h2>
+
+                {% for sub_name, items in subgroups.items() %}
+                {% set s_idx = loop.index %}
+                <div class="menu-subgroup" id="sub-{{ g_idx }}-{{ s_idx }}">
+                    <h3 class="subgroup-title">{{ sub_name }}</h3>
+
+                    <div class="menu-list">
+                        {% for item in items %}
+                        <div class="menu-item{% if item.hit %} is-hit{% endif %}"
+                             data-name="{{ item.name }}"
+                             data-desc="{{ item.desc|default('', true) }}"
+                             data-volume="{{ item.volume|default('', true) }}">
+                            <div class="item-info">
+                                <span class="item-name">
+                                    {{ item.name }}
+                                    {% if item.hit %}<span class="hit-badge">⭐ ХИТ</span>{% endif %}
+                                </span>
+                                {% if item.desc %}
+                                <span class="item-desc">{{ item.desc }}</span>
+                                {% endif %}
+                                {% if item.volume %}
+                                <span class="item-volume">{{ item.volume }}</span>
+                                {% endif %}
+                            </div>
+                            <div class="item-prices">
+                                {% if item.price_50 %}
+                                <span class="price-row">
+                                    <span class="price-volume">50 мл</span>
+                                    <span class="price">{{ item.price_50 }} ₽</span>
+                                </span>
+                                <span class="price-row">
+                                    <span class="price-volume">500 мл</span>
+                                    <span class="price">{{ item.price_500 }} ₽</span>
+                                </span>
+                                {% elif item.price2 %}
+                                <span class="price">{{ item.price }} ₽</span>
+                                <span class="price-sep">/</span>
+                                <span class="price">{{ item.price2 }} ₽</span>
+                                {% else %}
+                                <span class="price">{{ item.price }} ₽</span>
+                                {% endif %}
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endfor %}
+            </section>
+            {% endfor %}
+
+        </div>
+        <!-- /.menu-main -->
+
+    </div>
+    <!-- /.menu-layout -->
+
+    <!-- СООБЩЕНИЕ "НИЧЕГО НЕ НАЙДЕНО" -->
+    <div id="no-results" class="no-results" style="display: none;">
+        <p>Ничего не найдено</p>
+        <p class="no-results-sub">Попробуйте изменить запрос</p>
+    </div>
+
+</div>
+
+<!-- ПОДКЛЮЧАЕМ JS -->
+<script src="{{ url_for('static', filename='js/menu.js') }}"></script>
+
+{% endblock %}

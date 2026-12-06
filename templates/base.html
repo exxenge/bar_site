@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0a0806">
+    <title>{% block title %}Ресто-паб Благодарный{% endblock %}</title>
+
+    <!-- Флаги до отрисовки: JS включён / повторный заход (короткая шторка вместо счётчика) -->
+    <script>
+        (function () {
+            var d = document.documentElement;
+            d.classList.add('js');
+            try {
+                if (sessionStorage.getItem('pivo-visited')) d.classList.add('is-returning');
+            } catch (e) {}
+        })();
+    </script>
+
+    <!-- Шрифты: Bebas Neue / Space Grotesk — для латиницы и цифр,
+         Oswald / Manrope — для кириллицы (в Bebas и Space Grotesk на Google Fonts нет русских букв) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="{% block body_class %}{% endblock %}">
+
+    <!-- ПРЕЛОАДЕР / ШТОРКА -->
+    <div class="preloader" id="preloader" aria-hidden="true">
+        <div class="preloader__inner">
+            <span class="preloader__label">Ресто-паб • Благодарный</span>
+            <span class="preloader__count"><span id="preloader-count">0</span><small>%</small></span>
+            <div class="preloader__bar"><span id="preloader-bar"></span></div>
+        </div>
+        <div class="preloader__logo">БЛАГОДАРНЫЙ</div>
+    </div>
+
+    <!-- Зерно + виньетка -->
+    <div class="grain" aria-hidden="true"></div>
+    <div class="vignette" aria-hidden="true"></div>
+
+    <!-- ШАПКА -->
+    <header class="site-header" id="site-header">
+        <div class="container header-inner">
+            <a href="{{ url_for('index') }}" class="logo">РЕСТО-ПАБ <span>БЛАГОДАРНЫЙ</span></a>
+
+            <nav class="site-nav" id="site-nav" aria-label="Основное меню">
+                <a href="{{ url_for('index') }}" class="nav-link{% if request.endpoint == 'index' %} is-active{% endif %}"><span class="nav-num">01</span>Главная</a>
+                <a href="{{ url_for('menu') }}" class="nav-link{% if request.endpoint == 'menu' %} is-active{% endif %}"><span class="nav-num">02</span>Меню</a>
+                <a href="{{ url_for('about') }}" class="nav-link{% if request.endpoint == 'about' %} is-active{% endif %}"><span class="nav-num">03</span>О нас</a>
+                <a href="{{ url_for('booking') }}" class="nav-link{% if request.endpoint in ['booking', 'booking_success'] %} is-active{% endif %}"><span class="nav-num">04</span>Бронь</a>
+                <div class="nav-mobile-info">
+                    <a href="tel:+79614636070"><i class="fa-solid fa-phone"></i> +7 961 463-60-70</a>
+                    <span><i class="fa-regular fa-clock"></i> Ежедневно 10:00 — 00:00</span>
+                </div>
+            </nav>
+
+            <a href="tel:+79614636070" class="header-phone"><i class="fa-solid fa-phone"></i><span>+7 961 463-60-70</span></a>
+
+            <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="site-nav">
+                <span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <main class="site-main">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- ФУТЕР -->
+    <footer class="site-footer" id="site-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col" data-reveal>
+                    <h4><i class="fa-solid fa-location-dot"></i> Адрес</h4>
+                    <p>Ставропольский край,<br>г. Благодарный,<br>ул. Льва Толстого, 86А</p>
+                    <p class="footer-map-link">
+                        <a href="https://yandex.ru/maps/?text=Благодарный, улица Льва Толстого, 86А" target="_blank" rel="noopener">
+                            Как добраться <i class="fa-solid fa-arrow-right-long"></i>
+                        </a>
+                    </p>
+                </div>
+                <div class="footer-col" data-reveal>
+                    <h4><i class="fa-solid fa-phone"></i> Телефон</h4>
+                    <p><a href="tel:+79614636070" class="footer-phone">+7 961 463-60-70</a></p>
+                    <p>Бронирование столиков</p>
+                </div>
+                <div class="footer-col" data-reveal>
+                    <h4><i class="fa-regular fa-clock"></i> Часы работы</h4>
+                    <p>Ежедневно</p>
+                    <p>с 10:00 до 00:00</p>
+                    <p>без перерывов и выходных</p>
+                </div>
+            </div>
+
+            <div class="footer-socials" data-reveal>
+                <a href="https://vk.ru/pivoramarestopab" target="_blank" rel="noopener" class="social-link" aria-label="ВКонтакте">
+                    <i class="fa-brands fa-vk"></i>
+                </a>
+                <a href="tel:+79614636070" class="social-link" aria-label="Позвонить">
+                    <i class="fa-solid fa-phone"></i>
+                </a>
+                <a href="https://yandex.ru/maps/?text=Благодарный, улица Льва Толстого, 86А" target="_blank" rel="noopener" class="social-link" aria-label="Карта">
+                    <i class="fa-solid fa-map-location-dot"></i>
+                </a>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2026 Ресто-паб «Благодарный» • Если у Вас есть аллергия или непереносимость каких-то продуктов, просим сообщить заранее. Спасибо.</p>
+                <p class="footer-admin">
+                    <a href="{{ url_for('admin.login') }}"><i class="fa-solid fa-lock"></i> Админ</a>
+                </p>
+            </div>
+        </div>
+
+        <div class="footer-giant" aria-hidden="true">БЛАГОДАРНЫЙ</div>
+    </footer>
+
+    <button id="scroll-top" class="scroll-top" type="button" aria-label="Наверх">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <!-- GSAP + ScrollTrigger + Lenis -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+    <script>
+        // Подстраховка: если CDN/скрипты не загрузились — убираем прелоадер через 4 сек
+        setTimeout(function () {
+            if (!window.__pivoReady) {
+                var p = document.getElementById('preloader');
+                if (p) p.parentNode.removeChild(p);
+                document.documentElement.classList.remove('js');
+            }
+        }, 4000);
+
+        // Отключаем double-tap zoom полностью
+        var lastTouchEnd = 0;
+        document.addEventListener('touchend', function (event) {
+            var now = Date.now();
+            if (now - lastTouchEnd <= 300) {
+                event.preventDefault();
+            }
+            lastTouchEnd = now;
+        }, false);
+    </script>
+</body>
+</html>

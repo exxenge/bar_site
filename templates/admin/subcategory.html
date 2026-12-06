@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ sub.name }} — Админ-панель</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body>
+    <header class="admin-header">
+        <div class="admin-container">
+            <a href="{{ url_for('admin.index') }}" class="admin-logo">ПИВО<span>РАМА</span> / АДМИН</a>
+            <nav class="admin-nav">
+                <a href="{{ url_for('index') }}" target="_blank">Открыть сайт ↗</a>
+                <a href="{{ url_for('admin.logout') }}" class="admin-logout">Выйти</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="admin-main">
+        <div class="admin-container">
+            <a href="{{ url_for('admin.index') }}" class="back-link">← Все категории</a>
+
+            <div class="subcategory-page-header">
+                <div>
+                    <h1 class="admin-title">{{ sub.name }}</h1>
+                    <p class="admin-hint">Категория: {{ sub.category.name }} · {{ sub.items|length }} позиций</p>
+                </div>
+                <a href="{{ url_for('admin.item_add', sub_id=sub.id) }}" class="btn-admin btn-add">+ Добавить позицию</a>
+            </div>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="flash flash-{{ category }}">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <div class="items-table">
+                {% for item in sub.items %}
+                <div class="item-row">
+                    <div class="item-row-info">
+                        <div class="item-row-name">
+                            {{ item.name }}
+                            {% if item.is_hit %}<span class="hit-badge">⭐ ХИТ</span>{% endif %}
+                        </div>
+                        {% if item.description %}
+                        <div class="item-row-desc">{{ item.description }}</div>
+                        {% endif %}
+                        <div class="item-row-meta">
+                            {% if item.volume %}Объём: {{ item.volume }}{% endif %}
+                            {% if item.price %} · Цена: {{ item.price }} ₽{% endif %}
+                            {% if item.price_50 %} · 50 мл: {{ item.price_50 }} ₽{% endif %}
+                            {% if item.price_500 %} · 500 мл: {{ item.price_500 }} ₽{% endif %}
+                            {% if item.price2 %} · {{ item.price2 }} ₽{% endif %}
+                        </div>
+                    </div>
+                    <div class="item-row-actions">
+                        <a href="{{ url_for('admin.item_edit', item_id=item.id) }}" class="btn-action btn-edit">✏ Изменить</a>
+                        <form method="post" action="{{ url_for('admin.item_delete', item_id=item.id) }}" class="delete-form" onsubmit="return confirm('Удалить «{{ item.name }}»?');">
+                            <button type="submit" class="btn-action btn-delete">🗑 Удалить</button>
+                        </form>
+                    </div>
+                </div>
+                {% else %}
+                <p class="no-items">В этой подкатегории пока нет позиций.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </main>
+</body>
+</html>

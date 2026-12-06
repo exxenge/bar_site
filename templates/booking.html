@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+
+{% block title %}Бронирование — Пиворама{% endblock %}
+{% block body_class %}booking-body{% endblock %}
+
+{% block content %}
+
+<section class="booking-hero page-hero">
+    <h1 class="page-title" id="booking-title" data-chars>Забронировать <span class="neon">стол</span></h1>
+    <p class="page-subtitle" data-intro>Бар «Пиворама» <b>•</b> ответим и подтвердим бронь</p>
+</section>
+
+<section class="booking-form-section">
+    <div class="container">
+        <div class="booking-form-wrapper" data-reveal>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="flash flash-{{ category }}">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <form method="post" class="booking-form">
+                <div class="form-row">
+                    <label data-field>
+                        <span>Ваше имя *</span>
+                        <input type="text" name="name" required value="{{ form_data.name|default('', true) }}" placeholder="Иван">
+                    </label>
+
+                    <label data-field>
+                        <span>Телефон *</span>
+                        <input type="tel" name="phone" required value="{{ form_data.phone|default('', true) }}" placeholder="+7 999 123-45-67">
+                    </label>
+                </div>
+
+                <div class="form-row">
+                    <label data-field>
+                        <span>Дата *</span>
+                        <input type="date" name="date" required value="{{ form_data.date|default('', true) }}">
+                    </label>
+
+                    <label data-field>
+                        <span>Время *</span>
+                        <input type="time" name="time" required value="{{ form_data.time|default('', true) }}">
+                    </label>
+
+                    <label data-field>
+                        <span>Гостей *</span>
+                        <select name="guests" required>
+                            <option value="1" {% if form_data.guests == '1' %}selected{% endif %}>1</option>
+                            <option value="2" {% if form_data.guests == '2' or not form_data.guests %}selected{% endif %}>2</option>
+                            <option value="3" {% if form_data.guests == '3' %}selected{% endif %}>3</option>
+                            <option value="4" {% if form_data.guests == '4' %}selected{% endif %}>4</option>
+                            <option value="5" {% if form_data.guests == '5' %}selected{% endif %}>5</option>
+                            <option value="6" {% if form_data.guests == '6' %}selected{% endif %}>6</option>
+                            <option value="7" {% if form_data.guests == '7' %}selected{% endif %}>7</option>
+                            <option value="8" {% if form_data.guests == '8' %}selected{% endif %}>8</option>
+                            <option value="9" {% if form_data.guests == '9' %}selected{% endif %}>9</option>
+                            <option value="10" {% if form_data.guests == '10' %}selected{% endif %}>10 и более</option>
+                        </select>
+                    </label>
+                </div>
+
+                <label data-field>
+                    <span>Комментарий (пожелания)</span>
+                    <textarea name="comment" rows="3" placeholder="Например: у окна, детский стул, торт и т.д.">{{ form_data.comment|default('', true) }}</textarea>
+                </label>
+
+                <p class="booking-note" data-field>* — обязательные поля</p>
+
+                <button type="submit" class="btn btn--neon" data-magnetic data-field><span>Отправить заявку</span> <i class="fa-solid fa-paper-plane"></i></button>
+
+                <p class="booking-hint" data-field>
+                    После отправки мы свяжемся с вами для подтверждения брони.
+                </p>
+            </form>
+        </div>
+
+        <div class="booking-contacts" data-reveal>
+            <a href="tel:+79614636070"><i class="fa-solid fa-phone"></i>+7 961 463-60-70</a>
+            <span><i class="fa-regular fa-clock"></i>Ежедневно 10:00 — 00:00</span>
+            <span><i class="fa-solid fa-location-dot"></i>Благодарный, ул. Льва Толстого, 86А</span>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

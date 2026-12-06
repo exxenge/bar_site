@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Редактирование — Админ-панель</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body>
+    <header class="admin-header">
+        <div class="admin-container">
+            <a href="{{ url_for('admin.index') }}" class="admin-logo">ПИВО<span>РАМА</span> / АДМИН</a>
+            <nav class="admin-nav">
+                <a href="{{ url_for('index') }}" target="_blank">Открыть сайт ↗</a>
+                <a href="{{ url_for('admin.logout') }}" class="admin-logout">Выйти</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="admin-main">
+        <div class="admin-container">
+            <a href="{{ url_for('admin.subcategory', sub_id=item.subcategory_id) }}" class="back-link">← Назад к списку</a>
+
+            <h1 class="admin-title">Редактирование</h1>
+            <p class="admin-hint">{{ item.subcategory.category.name }} · {{ item.subcategory.name }}</p>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="flash flash-{{ category }}">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <form method="post" class="item-form">
+                <label>
+                    <span>Название *</span>
+                    <input type="text" name="name" value="{{ item.name }}" required>
+                </label>
+
+                <label>
+                    <span>Описание</span>
+                    <textarea name="description" rows="2">{{ item.description }}</textarea>
+                </label>
+
+                <label>
+                    <span>Объём</span>
+                    <input type="text" name="volume" value="{{ item.volume }}" placeholder="например, 220 мл или 4.5%">
+                </label>
+
+                <div class="form-row">
+                    <label>
+                        <span>Обычная цена, ₽</span>
+                        <input type="number" name="price" value="{{ item.price or '' }}" min="0">
+                    </label>
+                    <label>
+                        <span>Цена 50 мл, ₽</span>
+                        <input type="number" name="price_50" value="{{ item.price_50 or '' }}" min="0">
+                    </label>
+                    <label>
+                        <span>Цена 500 мл, ₽</span>
+                        <input type="number" name="price_500" value="{{ item.price_500 or '' }}" min="0">
+                    </label>
+                    <label>
+                        <span>Вторая цена, ₽</span>
+                        <input type="number" name="price2" value="{{ item.price2 or '' }}" min="0">
+                    </label>
+                </div>
+
+                <label class="checkbox-label">
+                    <input type="checkbox" name="is_hit" {% if item.is_hit %}checked{% endif %}>
+                    <span>Отметить как ⭐ ХИТ</span>
+                </label>
+
+                <div class="form-actions">
+                    <a href="{{ url_for('admin.subcategory', sub_id=item.subcategory_id) }}" class="btn-action">Отмена</a>
+                    <button type="submit" class="btn-admin">Сохранить</button>
+                </div>
+            </form>
+        </div>
+    </main>
+</body>
+</html>

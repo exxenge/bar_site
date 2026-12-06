@@ -1,0 +1,142 @@
+{% extends 'base.html' %}
+
+{% block title %}О нас — Пиворама{% endblock %}
+{% block body_class %}about-body{% endblock %}
+
+{% block content %}
+
+<!-- HERO -->
+<section class="about-hero page-hero">
+    <h1 class="page-title" data-parallax-title>О <span class="neon">баре</span></h1>
+    <p class="page-subtitle" data-intro>Бар «Пиворама» <b>•</b> Благодарный</p>
+</section>
+
+<div class="container">
+
+    <!-- ВСТУПЛЕНИЕ: ТЕКСТ + ФОТО -->
+    <section class="about-intro-block">
+        <div class="about-intro-text">
+            <div class="intro-block intro-block-1" data-reveal>
+                <p class="about-lead">
+                    Уже больше <em>пяти лет</em> мы — то самое место в Благодарном,
+                    куда хочется возвращаться.
+                </p>
+            </div>
+            <div class="intro-block intro-block-2" data-reveal>
+                <p>
+                    Здесь пахнет свежим пивом, звучит хорошая музыка и всегда рады гостям.
+                    У нас больше 30 сортов пива — от классических лагеров до авторских крафтов.
+                </p>
+            </div>
+            <div class="intro-block intro-block-3" data-reveal>
+                <p>
+                    Бармены готовят коктейли на любой вкус, а кухня радует сытными блюдами:
+                    от лёгких салатов до сочных стейков на гриле.
+                </p>
+            </div>
+        </div>
+        <div class="about-intro-image media-frame" data-reveal>
+            <img src="{{ url_for('static', filename='img/about/photo5.jpg') }}" alt="Интерьер бара" loading="lazy" data-parallax-img>
+        </div>
+    </section>
+
+    <!-- АТМОСФЕРА -->
+    <section class="about-atmosphere">
+        <h2 class="about-section-title" data-split>Атмосфера</h2>
+        <div class="atmosphere-columns">
+            <div class="atmosphere-col" data-reveal>
+                <h3>Днём</h3>
+                <p>Уютная и спокойная: можно посидеть с ноутбуком за чашкой кофе, встретиться с друзьями или провести деловой обед.</p>
+            </div>
+            <div class="atmosphere-col" data-reveal>
+                <h3>Вечером</h3>
+                <p>Весёлая и разгульная: музыка громче, компания больше, смех не смолкает до самого закрытия.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ЧТО У НАС ОСОБЕННОГО -->
+    <section class="about-features">
+        <h2 class="about-section-title" data-split>Что у нас особенного</h2>
+        <div class="features-grid">
+            <div class="feature-card" data-reveal data-tilt>
+                <div class="feature-number">01</div>
+                <h3>Праздники</h3>
+                <p>Отмечаем все крупные праздники вместе с вами: Новый год, Хэллоуин, 8 Марта, дни рождения.</p>
+            </div>
+            <div class="feature-card" data-reveal data-tilt>
+                <div class="feature-number">02</div>
+                <h3>Караоке</h3>
+                <p>Хотите спеть любимую песню? У нас есть всё для отличного вечера — приходите петь в караоке.</p>
+            </div>
+            <div class="feature-card" data-reveal data-tilt>
+                <div class="feature-number">03</div>
+                <h3>Обеденные скидки</h3>
+                <p>Каждый день действуют специальные цены на обеденное меню. Заходите на ланч — будет вкусно и выгодно.</p>
+            </div>
+            <div class="feature-card" data-reveal data-tilt>
+                <div class="feature-number">04</div>
+                <h3>Музыка</h3>
+                <p>Днём — лёгкий фон, вечером — зажигательные хиты для хорошего настроения.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ГАЛЕРЕЯ -->
+    <section class="about-gallery">
+        <h2 class="about-section-title" data-split>Атмосфера бара</h2>
+
+        <!-- 1. Два фото с наложением -->
+        <div class="gallery-overlap">
+            <div class="gallery-photo gallery-photo-back" data-tilt>
+                <img src="{{ url_for('static', filename='img/about/photo5.jpg') }}" alt="Интерьер бара" loading="lazy">
+            </div>
+            <div class="gallery-photo gallery-photo-front" data-tilt>
+                <img src="{{ url_for('static', filename='img/about/photo3.jpg') }}" alt="Коктейли" loading="lazy">
+            </div>
+        </div>
+
+        <!-- 2. Текст-разделитель -->
+        <div class="gallery-caption">
+            <p class="gallery-caption-text" data-reveal>
+                Здесь встречаются друзья, отмечают важное<br>
+                и просто хорошо проводят время
+            </p>
+            <div class="gallery-caption-divider" data-reveal></div>
+        </div>
+
+        <!-- 3. Обычная сетка 4 фото -->
+        <div class="gallery-bottom">
+            <div class="gallery-photo" data-tilt>
+                <img src="{{ url_for('static', filename='img/about/photo1.jpg') }}" alt="Салат с говядиной" loading="lazy">
+            </div>
+            <div class="gallery-photo" data-tilt>
+                <img src="{{ url_for('static', filename='img/about/photo2.jpg') }}" alt="Десерт" loading="lazy">
+            </div>
+            <div class="gallery-photo" data-tilt>
+                <img src="{{ url_for('static', filename='img/about/photo6.jpg') }}" alt="Бургеры" loading="lazy">
+            </div>
+            <div class="gallery-photo" data-tilt>
+                <img src="{{ url_for('static', filename='img/about/photo4.jpg') }}" alt="Чай" loading="lazy">
+            </div>
+        </div>
+    </section>
+
+    <!-- ЗАВЕРШЕНИЕ -->
+    <section class="about-outro">
+        <h2 class="about-section-title" data-split>Ждём вас в гости</h2>
+        <p data-reveal>
+            Пиворама — это не просто бар. Это место, где встречаются друзья,
+            отмечают важное и просто хорошо проводят время.
+        </p>
+        <p class="about-schedule" data-reveal>
+            Работаем ежедневно с 10:00 до 00:00, без перерывов и выходных
+        </p>
+        <div>
+            <a href="{{ url_for('booking') }}" class="btn btn--neon" data-magnetic data-reveal><span>Забронировать стол</span></a>
+        </div>
+    </section>
+
+</div>
+
+{% endblock %}

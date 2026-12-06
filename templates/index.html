@@ -1,0 +1,150 @@
+{% extends 'base.html' %}
+
+{% block title %}Пиворама — Главная{% endblock %}
+{% block body_class %}home-page{% endblock %}
+
+{% block content %}
+
+<!-- HERO -->
+<section class="hero" id="hero">
+    <div class="hero__bg" data-hero-bg style="background-image: url('{{ url_for('static', filename='img/bg.jpg') }}');"></div>
+    <div class="hero__blob hero__blob--amber" aria-hidden="true"></div>
+    <div class="hero__blob hero__blob--violet" aria-hidden="true"></div>
+    <div class="hero__glow" id="hero-glow" aria-hidden="true"></div>
+
+    <div class="hero__content">
+        <h1 class="hero__title" id="hero-title" data-text="ПИВОРАМА">ПИВОРАМА</h1>
+        <p class="hero__sub" data-intro>Бар <b>•</b> Благодарный</p>
+        <p class="hero__lead" data-intro>Холодное пиво, крепкие напитки и вкусная кухня — всё в одном месте</p>
+
+        <div class="hero__actions" data-intro>
+            <a href="{{ url_for('menu') }}" class="btn btn--neon" data-magnetic><span>Смотреть меню</span></a>
+            <a href="{{ url_for('booking') }}" class="btn btn--outline" data-magnetic><span>Забронировать</span></a>
+        </div>
+    </div>
+
+    <p class="hero__hours" data-intro><span class="dot"></span><span>Работаем ежедневно с 10:00 до 00:00</span></p>
+    <div class="hero__scroll" data-intro aria-hidden="true">Скролл</div>
+</section>
+
+<!-- БЕГУЩАЯ СТРОКА -->
+<div class="marquee" aria-hidden="true">
+    <div class="marquee__track" id="marquee-track">
+        <div class="marquee__group">
+            <span class="marquee__item">Разливное<i class="fa-solid fa-star"></i></span>
+            <span class="marquee__item">Коктейли<i class="fa-solid fa-star"></i></span>
+            <span class="marquee__item">Шоты<i class="fa-solid fa-star"></i></span>
+            <span class="marquee__item">Гриль<i class="fa-solid fa-star"></i></span>
+            <span class="marquee__item">Вино<i class="fa-solid fa-star"></i></span>
+            <span class="marquee__item">Бургеры<i class="fa-solid fa-star"></i></span>
+        </div>
+        <div class="marquee__group">
+            <span class="marquee__item">Разливное<i class="fa-solid fa-star"></i></span>
+            <span class="marquee__item">Коктейли<i class="fa-solid fa-star"></i></span>
+            <span class="marquee__item">Шоты<i class="fa-solid fa-star"></i></span>
+            <span class="marquee__item">Гриль<i class="fa-solid fa-star"></i></span>
+            <span class="marquee__item">Вино<i class="fa-solid fa-star"></i></span>
+            <span class="marquee__item">Бургеры<i class="fa-solid fa-star"></i></span>
+        </div>
+    </div>
+</div>
+
+<!-- РАЗДЕЛЫ МЕНЮ -->
+<section class="section home-cats">
+    <div class="container">
+        <div class="home-cats__head">
+            <div>
+                <span class="eyebrow" data-reveal>Что наливаем и чем кормим</span>
+                <h2 class="section-title" data-split>Меню <em>бара</em></h2>
+            </div>
+            <p class="home-cats__note" data-reveal>Пять разделов: от разливного и коктейлей до гриля и авторского чая.</p>
+        </div>
+
+        <ul class="cat-list">
+            <li data-reveal>
+                <a href="{{ url_for('menu') }}" class="cat-row">
+                    <span class="cat-row__num">01</span>
+                    <span class="cat-row__name">Бар</span>
+                    <span class="cat-row__desc">Коктейли, шоты, виски, ром, текила</span>
+                    <span class="cat-row__arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                </a>
+            </li>
+            <li data-reveal>
+                <a href="{{ url_for('menu') }}" class="cat-row">
+                    <span class="cat-row__num">02</span>
+                    <span class="cat-row__name">Пиво</span>
+                    <span class="cat-row__desc">Разливное и бутылочное: светлое, тёмное, нефильтрованное</span>
+                    <span class="cat-row__arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                </a>
+            </li>
+            <li data-reveal>
+                <a href="{{ url_for('menu') }}" class="cat-row">
+                    <span class="cat-row__num">03</span>
+                    <span class="cat-row__name">Вина</span>
+                    <span class="cat-row__desc">Игристые, красные, белые, по бокалам</span>
+                    <span class="cat-row__arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                </a>
+            </li>
+            <li data-reveal>
+                <a href="{{ url_for('menu') }}" class="cat-row">
+                    <span class="cat-row__num">04</span>
+                    <span class="cat-row__name">Кухня</span>
+                    <span class="cat-row__desc">Закуски, гриль, бургеры от шефа, десерты</span>
+                    <span class="cat-row__arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                </a>
+            </li>
+            <li data-reveal>
+                <a href="{{ url_for('menu') }}" class="cat-row">
+                    <span class="cat-row__num">05</span>
+                    <span class="cat-row__name">Напитки</span>
+                    <span class="cat-row__desc">Кофе, авторский чай, фирменные лимонады</span>
+                    <span class="cat-row__arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                </a>
+            </li>
+        </ul>
+    </div>
+</section>
+
+<!-- О БАРЕ -->
+<section class="section home-about-section">
+    <div class="container home-about">
+        <div class="home-about__text">
+            <span class="eyebrow" data-reveal>О баре</span>
+            <h2 class="section-title" data-split>Место, куда <em>хочется</em> вернуться</h2>
+            <p data-reveal>Здесь пахнет свежим пивом, звучит хорошая музыка и всегда рады гостям. Днём — уютно и спокойно, вечером — громко и весело до самого закрытия.</p>
+
+            <div class="stats" data-reveal>
+                <div class="stat">
+                    <span class="stat__num"><span data-count="5">5</span>+</span>
+                    <span class="stat__label">лет в Благодарном</span>
+                </div>
+                <div class="stat">
+                    <span class="stat__num"><span data-count="30">30</span>+</span>
+                    <span class="stat__label">сортов пива</span>
+                </div>
+                <div class="stat">
+                    <span class="stat__num"><span data-count="14">14</span>ч</span>
+                    <span class="stat__label">открыты каждый день</span>
+                </div>
+            </div>
+
+            <a href="{{ url_for('about') }}" class="btn btn--outline" data-magnetic data-reveal><span>Подробнее о нас</span></a>
+        </div>
+
+        <div class="media-frame home-about__media" data-reveal>
+            <img src="{{ url_for('static', filename='img/about/photo5.jpg') }}" alt="Интерьер бара «Пиворама»" loading="lazy" data-parallax-img>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="section cta">
+    <div class="container">
+        <span class="eyebrow" data-reveal>Вечер пятницы уже близко</span>
+        <h2 class="section-title" data-split>Забронируй <em>стол</em></h2>
+        <p data-reveal>Оставьте заявку — перезвоним и подтвердим бронь. Или просто позвоните: +7 961 463-60-70</p>
+        <a href="{{ url_for('booking') }}" class="btn btn--neon" data-magnetic data-reveal><span>Забронировать</span> <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+</section>
+
+{% endblock %}

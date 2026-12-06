@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Админ-панель — Пиворама</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body>
+    <header class="admin-header">
+        <div class="admin-container">
+            <a href="{{ url_for('admin.index') }}" class="admin-logo">ПИВО<span>РАМА</span> / АДМИН</a>
+            <nav class="admin-nav">
+                <a href="{{ url_for('index') }}" target="_blank">Открыть сайт ↗</a>
+                <a href="{{ url_for('admin.logout') }}" class="admin-logout">Выйти</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="admin-main">
+        <div class="admin-container">
+            <h1 class="admin-title">Категории меню</h1>
+            <p class="admin-hint">Выберите категорию, чтобы управлять позициями</p>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="flash flash-{{ category }}">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <div class="category-list">
+                {% for category in categories %}
+                <div class="category-card">
+                    <div class="category-header">
+                        <h2 class="category-name">{{ category.name }}</h2>
+                        <span class="category-count">{{ category.subcategories|length }} подкатегорий</span>
+                    </div>
+                    <ul class="subcategory-list">
+                        {% for sub in category.subcategories %}
+                        <li class="subcategory-item">
+                            <a href="{{ url_for('admin.subcategory', sub_id=sub.id) }}" class="subcategory-link">
+                                {{ sub.name }}
+                                <span class="item-count">{{ sub.items|length }} поз.</span>
+                            </a>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </main>
+</body>
+</html>
